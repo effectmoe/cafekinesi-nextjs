@@ -20,15 +20,8 @@ export const faq = defineType({
     defineField({
       name: 'category',
       title: 'カテゴリー',
-      type: 'string',
-      options: {
-        list: [
-          {title: '料金について', value: 'pricing'},
-          {title: 'サービスについて', value: 'service'},
-          {title: 'アクセス', value: 'access'},
-          {title: 'その他', value: 'other'}
-        ]
-      }
+      type: 'reference',
+      to: [{type: 'faqCategory'}]
     }),
     defineField({
       name: 'order',
@@ -47,7 +40,7 @@ export const faq = defineType({
   preview: {
     select: {
       title: 'question',
-      subtitle: 'category'
+      subtitle: 'category.title'
     }
   }
 })
