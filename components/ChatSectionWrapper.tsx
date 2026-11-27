@@ -43,13 +43,13 @@ export function ChatSectionWrapper({ faqCards, chatSettings }: ChatSectionWrappe
   return (
     <>
       {/* FAQセクション - 新デザイン */}
-      {/* AI無効化中のため、onQuestionClickを無効化 */}
-      <FAQSection
+      {/* 一時的に非表示（AIチャット無効化中のため質問カードが機能しないため） */}
+      {/* <FAQSection
         faqs={faqCards}
         title={chatSettings?.faqSectionTitle}
         subtitle={chatSettings?.faqSectionSubtitle}
         // onQuestionClick={handleQuestionClick}
-      />
+      /> */}
 
       {/* AI Chat Section - インラインチャットモーダル */}
       {/* 一時的に無効化（DeepSeek API残高不足のため） */}
