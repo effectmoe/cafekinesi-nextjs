@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import Link from 'next/link'
 import Header from '@/components/Header'
@@ -133,6 +134,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FAQPage() {
+  // 一時的に非表示（内容精査中のため）
+  notFound()
+
   const faqs = await getFAQs()
 
   // カテゴリー一覧を取得（重複排除してorderでソート）

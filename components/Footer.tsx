@@ -68,11 +68,12 @@ const Footer = () => {
                   AIチャット
                 </Link>
               </li>
-              <li>
+              {/* 一時的に非表示（FAQページ内容精査中のため） */}
+              {/* <li>
                 <Link href="/faq" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
                   よくある質問
                 </Link>
-              </li>
+              </li> */}
             </ul>
           </div>
         </div>
