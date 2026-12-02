@@ -322,13 +322,6 @@ export default async function BlogPostPage({
               </div>
             )}
 
-            <div className="bg-yellow-50 rounded p-4 mb-4">
-              <p className="text-sm text-yellow-800">
-                <a href={`/api/debug-sanity?slug=${slug}`} target="_blank" className="underline">
-                  デバッグ情報を表示
-                </a>
-              </p>
-            </div>
             <p className="text-gray-600 mb-4">
               この記事はSanity Studioで公開されているか確認してください。
             </p>
