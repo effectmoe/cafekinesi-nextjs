@@ -116,13 +116,22 @@ const ALL_POSTS_QUERY = groq`*[_type == "blogPost"] {
   slug
 }`
 
+// 日本語のURL名は符号化された形（%E3%82...）で渡るため、元の文字に戻してから記事を探す
+function decodeSlug(slug: string): string {
+  try {
+    return decodeURIComponent(slug)
+  } catch {
+    return slug
+  }
+}
+
 // メタデータを動的生成
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params
+  const slug = decodeSlug((await params).slug)
 
   try {
     const post = await publicClient.fetch<BlogPost>(POST_QUERY, { slug })
@@ -135,7 +144,7 @@ export async function generateMetadata({
     }
 
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://cafekinesi-nextjs.vercel.app'
-    const ogImageUrl = `${baseUrl}/api/og?type=blogPost&slug=${slug}`
+    const ogImageUrl = `${baseUrl}/api/og?type=blogPost&slug=${encodeURIComponent(slug)}`
 
     return {
       title: post.seo?.title || post.title || 'Cafe Kinesi Blog',
@@ -257,7 +266,7 @@ export default async function BlogPostPage({
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const { slug } = await params
+  const slug = decodeSlug((await params).slug)
   console.log('[BlogPostPage] Rendering with slug:', slug)
 
   // ドラフトモードの状態を確認
